@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Deals Radar</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="background-showcase" aria-hidden="true">
+    <div class="poster-lane lane-a">
+      <div class="mini-poster has-image" style="background-image: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.72)), url('https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg');"><span>Cyberpunk 2077</span><small>Steam</small></div>
+      <div class="mini-poster has-image" style="background-image: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.72)), url('https://cdn.akamai.steamstatic.com/steam/apps/1145360/header.jpg');"><span>Hades</span><small>Steam</small></div>
+      <div class="mini-poster has-image" style="background-image: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.72)), url('https://cdn.akamai.steamstatic.com/steam/apps/292030/header.jpg');"><span>The Witcher 3</span><small>Steam</small></div>
+      <div class="mini-poster has-image" style="background-image: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.72)), url('https://cdn.akamai.steamstatic.com/steam/apps/413150/header.jpg');"><span>Stardew Valley</span><small>Steam</small></div>
+    </div>
+    <div class="poster-lane lane-b">
+      <div class="mini-poster has-image" style="background-image: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.72)), url('https://cdn.akamai.steamstatic.com/steam/apps/1086940/header.jpg');"><span>Baldur's Gate 3</span><small>Steam</small></div>
+      <div class="mini-poster has-image" style="background-image: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.72)), url('https://cdn.akamai.steamstatic.com/steam/apps/105600/header.jpg');"><span>Terraria</span><small>Steam</small></div>
+      <div class="mini-poster has-image" style="background-image: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.72)), url('https://cdn.akamai.steamstatic.com/steam/apps/275850/header.jpg');"><span>No Man's Sky</span><small>Steam</small></div>
+      <div class="mini-poster has-image" style="background-image: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.72)), url('https://cdn.akamai.steamstatic.com/steam/apps/588650/header.jpg');"><span>Dead Cells</span><small>Steam</small></div>
+    </div>
+    <div class="store-orb steam-orb">Steam</div>
+    <div class="store-orb epic-orb">Epic</div>
+    <div class="ring ring-one"></div>
+    <div class="ring ring-two"></div>
+  </div>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Live монитор скидок</p>
+      <h1>Скидки Steam и Epic Games</h1>
+      <div class="hero-chips" aria-label="Магазины">
+        <span class="chip steam-chip">Steam</span>
+        <span class="chip epic-chip">Epic Games</span>
+        <span class="chip live-chip">Live sale radar</span>
+        <span class="chip region-chip">Регион РФ</span>
+      </div>
+    </div>
+    <div class="status-card">
+      <span id="liveDot" class="dot"></span>
+      <strong id="liveText">Подключение...</strong>
+      <small id="updatedAt">Обновление еще не было</small>
+      <small id="nextRefresh">Автообновление включено</small>
+      <button id="refreshBtn" type="button">Обновить сейчас</button>
+    </div>
+  </header>
+
+  <main>
+    <nav class="deal-tabs" aria-label="Быстрые вкладки скидок">
+      <button class="deal-tab active" type="button" data-store-tab="all">Все скидки <span id="allDealsCount">0</span></button>
+      <button class="deal-tab" type="button" data-store-tab="Steam">Steam</button>
+      <button class="deal-tab" type="button" data-store-tab="Epic Games Store">Epic Games</button>
+    </nav>
+
+    <section class="controls" aria-label="Фильтры">
+      <label>
+        Поиск
+        <input id="searchInput" type="search" placeholder="Например, Cyberpunk" autocomplete="off" spellcheck="false">
+      </label>
+      <label>
+        Магазин
+        <select id="storeFilter">
+          <option value="all">Все магазины</option>
+        </select>
+      </label>
+      <label>
+        Сортировка
+        <select id="sortFilter">
+          <option value="discount">Сначала максимальная скидка</option>
+          <option value="title">По названию</option>
+          <option value="store">По магазину</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="storeStats" class="store-stats"></section>
+    <section id="warnings" class="warnings" hidden></section>
+    <div id="resultsInfo" class="results-info" aria-live="polite"></div>
+    <section id="dealsGrid" class="grid" aria-live="polite"></section>
+    <button id="loadMoreBtn" class="load-more" type="button" hidden>Показать ещё</button>
+    <div id="emptyState" class="empty" hidden>Пока нет скидок по выбранным фильтрам.</div>
+  </main>
+
+  <template id="dealTemplate">
+    <article class="deal-card">
+      <div class="cover"></div>
+      <div class="deal-body">
+        <div class="deal-topline">
+          <span class="store-wrap"><span class="store-mark"></span><span class="store"></span></span>
+          <span class="discount"></span>
+        </div>
+        <h2></h2>
+        <div class="price-row">
+          <span class="old-price"></span>
+          <strong class="new-price"></strong>
+        </div>
+        <p class="ends"></p>
+        <span class="region-status"></span>
+        <a class="open-link" target="_blank" rel="noreferrer">Открыть в магазине</a>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
